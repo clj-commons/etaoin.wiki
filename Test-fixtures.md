@@ -3,13 +3,13 @@ This page shows how to prepare fixtures for unit tests.
 ## Basic fixture
 
 To make your test not depend on each other, you need to wrap them into a fixture
-that will create a new intance of a driver and shut it down properly at the end
+that will create a new instance of a driver and shut it down properly at the end
 if each test.
 
-Good solution might be to have a global variable (unboud by default) that will
+Good solution might be to have a global variable (unbound by default) that will
 point to the target driver during the tests.
 
-```
+```clojure
 (ns project.test.integration
   "A module for integration tests"
   (:require [clojure.test :refer :all]
@@ -43,7 +43,7 @@ point to the target driver during the tests.
     ))
 ```
 
-## Multi-driver fixtires
+## Multi-driver fixtures
 
 In the example above, we examined a case when you run tests against a single
 type of driver. However, you may want to test your site on multiple drivers,

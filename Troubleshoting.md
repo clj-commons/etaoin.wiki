@@ -17,10 +17,8 @@ ExceptionInfo throw+: {:response {
 ...
 ```
 
-Solution:
-
-Just update your `chromedriver` to the last version. Tested with 2.29, works
-fine. People say it woks as well since 2.28.
+**Solution:** just update your `chromedriver` to the last version. Tested with
+2.29, works fine. People say it woks as well since 2.28.
 
 Remember, `brew` package manager has the outdated version 2.27. You will
 probably have to download binaries from the [official site][chromedriver-dl].
@@ -45,19 +43,15 @@ ExceptionInfo throw+: {:response {
 ...
 ```
 
-Solution:
-
-You are trying to click an element that is not visible or its dimentions are as
-little as it's impossible for a human to click on it. You should pass another
-selector.
+**Solution:** you are trying to click an element that is not visible or its
+dimentions are as little as it's impossible for a human to click on it. You
+should pass another selector.
 
 ## Unpredictable errors in Chrome when window is not active
 
-Problem: when you focus on other window, webdriver session that is run under
+**Problem:** when you focus on other window, webdriver session that is run under
 Google Chrome fails.
 
-Solution:
-
-Google Chrome may suspend a tab when it has been inactive for some time. When
-the page is suspended, no operation could be done on it. No clicks, Js
-execution, etc. So try to keep Chrome window active during test session.
+**Solution:** Google Chrome may suspend a tab when it has been inactive for some
+time. When the page is suspended, no operation could be done on it. No clicks,
+Js execution, etc. So try to keep Chrome window active during test session.

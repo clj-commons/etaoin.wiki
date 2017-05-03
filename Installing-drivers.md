@@ -7,8 +7,8 @@
 [url-phantom-dl]: http://phantomjs.org/download.html
 [url-webkit]: https://webkit.org/blog/6900/webdriver-support-in-safari-10/
 
-This page is to provide instructions on how to install drivers you need to
-automate your browser.
+This page provides instructions on how to install drivers you need to automate
+your browser.
 
 Install Chrome and Firefox browsers downloading them from the official
 sites. There won't be a problem on all the platforms.

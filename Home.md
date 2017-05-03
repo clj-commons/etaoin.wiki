@@ -7,3 +7,4 @@ Clojure, fast and easy to understand.
 * [[Basic Usage]]
 * [[Test fixtures]]
 * [[Troubleshooting]]
+* [[Installing drivers]]

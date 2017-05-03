@@ -69,8 +69,62 @@ tests exactly.
 
 ## Postmortem handler to collect artifacts
 
-todo
+To save a screenshot and HTML dump of your page in case of exception, wrap your
+fixture into `with-postmortem` handler as follows:
+
+```clojure
+(defn fixture-drivers [f]
+  (doseq [type driver-types]
+    (with-driver type {} driver
+      (with-postmortem driver {:dir "/path/to/folder"}
+        (binding [*driver* driver]
+          (testing (format "Testing in %s browser" (name type))
+            (f)))))))
+```
+
+If you use Circle CI, it would be great to save data into artifacts directory:
+
+```clojure
+(def pm-dir
+  (or (System/getenv "CIRCLE_ARTIFACTS")
+      "/some/local/path"))
+```
+
+Now pass `pm-dir` into `with-postmortem` macro:
+
+```clojure
+...
+  (with-postmortem driver {:dir pm-dir}
+    (binding [*driver* driver]
+      ...
+```
+
+Once an error occurs, you will find a PNG image that represents your browser
+page at the moment of exception and HTML dump.
 
 ## Running tests by tag
 
-todo
+Since UI tests may take lots of time to pass, it's definitely a good practice to
+pass both server and UI tests independently from each other.
+
+First, add `^:integration` tag to all the tests that are run inder the browser
+like follows:
+
+```clojure
+(deftest ^:integration
+  test-password-reset-pipeline
+  (doto *driver*
+    (go url-password-reset)
+    (click :reset-btn)
+    ...
+```
+
+Then, open your `project.clj` file and add test selectors:
+
+```clojure
+:test-selectors {:default (complement :integration)
+                 :integration :integration}
+```
+
+Now, once you launch `lein test` you will run all the tests except browser
+ones. To run integration tests, launch `lein test :integration`.

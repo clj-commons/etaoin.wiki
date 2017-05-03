@@ -4,7 +4,8 @@ Etaoin is a library to automate a browser within
 [Webdriver protocol][webdriver]. It does not relies on Selenium, written in pure
 Clojure, fast and easy to understand.
 
-* [[Basic Usage]]
+* [[Basic usage]]
+* [[Advanced usage]]
 * [[Test fixtures]]
 * [[Troubleshooting]]
 * [[Installing drivers]]
